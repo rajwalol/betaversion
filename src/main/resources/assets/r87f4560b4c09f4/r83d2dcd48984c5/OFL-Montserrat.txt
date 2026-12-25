@@ -1,0 +1,9 @@
+Montserrat (Medium, Bold) - bundled unmodified for the Krispy interface.
+
+Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+
+The fonts may be used, bundled and redistributed with software provided this
+notice is kept with them and the fonts are not sold by themselves.

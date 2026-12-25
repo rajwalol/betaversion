@@ -1,0 +1,161 @@
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.ClassVisitor
+import org.objectweb.asm.ClassWriter
+import org.objectweb.asm.MethodVisitor
+import org.objectweb.asm.Opcodes
+
+import java.nio.charset.StandardCharsets
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.guardsquare:proguard-gradle:7.10.0'
+        classpath 'org.ow2.asm:asm:9.8'
+    }
+}
+
+plugins {
+    id 'java'
+}
+
+group = 'com.betaversion'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Paper'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'ProtocolLib'
+        url = 'https://repo.dmulloy2.net/repository/public/'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'net.dmulloy2:ProtocolLib:5.5.0-SNAPSHOT'
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+configurations {
+    testCompileOnly {
+        extendsFrom compileOnly
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs.add('-XDstringConcat=inline')
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+def obfuscatedJarFile = layout.buildDirectory.file(
+        "libs/${project.name}-${project.version}-obfuscated.jar"
+)
+
+def stringObfuscatedJarFile = layout.buildDirectory.file(
+        "intermediates/${project.name}-strings-obfuscated.jar"
+)
+
+tasks.register('stringObfuscatedJar') {
+    dependsOn tasks.named('jar')
+    inputs.file(tasks.named('jar').flatMap { it.archiveFile })
+    outputs.file(stringObfuscatedJarFile)
+
+    doLast {
+        def inputFile = tasks.named('jar').get().archiveFile.get().asFile
+        def outputFile = stringObfuscatedJarFile.get().asFile
+        outputFile.parentFile.mkdirs()
+
+        def transformClass = { byte[] classBytes ->
+            ClassReader reader = new ClassReader(classBytes)
+            ClassWriter writer = new ClassWriter(reader, 0)
+            ClassVisitor visitor = new ClassVisitor(Opcodes.ASM9, writer) {
+                @Override
+                MethodVisitor visitMethod(
+                        int access,
+                        String name,
+                        String descriptor,
+                        String signature,
+                        String[] exceptions
+                ) {
+                    MethodVisitor delegate = super.visitMethod(access, name, descriptor, signature, exceptions)
+                    return new MethodVisitor(Opcodes.ASM9, delegate) {
+                        @Override
+                        void visitLdcInsn(Object value) {
+                            if (value instanceof String && !value.isEmpty()) {
+                                byte[] bytes = value.getBytes(StandardCharsets.UTF_8)
+                                for (int index = 0; index < bytes.length; index++) {
+                                    bytes[index] = (byte) (bytes[index] ^ (0x5A + index * 31))
+                                }
+                                String encoded = Base64.encoder.encodeToString(bytes)
+                                super.visitLdcInsn(encoded)
+                                super.visitMethodInsn(
+                                        Opcodes.INVOKESTATIC,
+                                        'com/betaversion/antiesp/StringCipher',
+                                        'decode',
+                                        '(Ljava/lang/String;)Ljava/lang/String;',
+                                        false
+                                )
+                            } else {
+                                super.visitLdcInsn(value)
+                            }
+                        }
+                    }
+                }
+            }
+            reader.accept(visitor, 0)
+            return writer.toByteArray()
+        }
+
+        new ZipFile(inputFile).withCloseable { source ->
+            new ZipOutputStream(outputFile.newOutputStream()).withCloseable { target ->
+                source.entries().each { entry ->
+                    target.putNextEntry(new ZipEntry(entry.name))
+                    byte[] content = source.getInputStream(entry).withCloseable { stream ->
+                        stream.readAllBytes()
+                    }
+                    target.write(entry.name.endsWith('.class') ? transformClass(content) : content)
+                    target.closeEntry()
+                }
+            }
+        }
+    }
+}
+
+tasks.register('obfuscatedJar', proguard.gradle.ProGuardTask) {
+    dependsOn tasks.named('stringObfuscatedJar')
+
+    injars(stringObfuscatedJarFile.get().asFile)
+    outjars(obfuscatedJarFile.get().asFile)
+    configuration file('proguard.pro')
+    libraryjars(configurations.compileClasspath)
+    libraryjars(fileTree("${System.getProperty('java.home')}/jmods") {
+        include '*.jmod'
+    })
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('obfuscatedJar')
+}

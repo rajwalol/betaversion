@@ -1,0 +1,5 @@
+v1	named	intermediary
+FIELD	com/birowo/client/platform/mixin/LightmapTextureManagerMixin	Z	dirty	field_4135
+FIELD	com/birowo/client/platform/mixin/MinecraftClientFastPlaceMixin	I	itemUseCooldown	field_1752
+METHOD	com/birowo/client/platform/mixin/CameraMixin	(FFF)V	moveBy	method_19324
+METHOD	com/birowo/client/platform/mixin/CameraMixin	(F)F	clipToSpace	method_19318

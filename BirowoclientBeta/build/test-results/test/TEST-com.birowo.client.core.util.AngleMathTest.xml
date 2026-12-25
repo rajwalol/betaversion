@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.birowo.client.core.util.AngleMathTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-21T01:32:19.959Z" hostname="codespaces-fd6ed8" time="0.039">
+  <properties/>
+  <testcase name="neverMovesFurtherThanTheStep()" classname="com.birowo.client.core.util.AngleMathTest" time="0.024"/>
+  <testcase name="movesTowardsTheTargetWithoutGoingPastIt()" classname="com.birowo.client.core.util.AngleMathTest" time="0.001"/>
+  <testcase name="movesTheHeadTowardsTheTargetWithoutWrapping()" classname="com.birowo.client.core.util.AngleMathTest" time="0.001"/>
+  <testcase name="measuresTheDistanceTheShortWayRound()" classname="com.birowo.client.core.util.AngleMathTest" time="0.002"/>
+  <testcase name="wrapsAnAngleIntoTheShortWayRound()" classname="com.birowo.client.core.util.AngleMathTest" time="0.0"/>
+  <testcase name="movesTheShortWayRound()" classname="com.birowo.client.core.util.AngleMathTest" time="0.001"/>
+  <testcase name="measuresTheAngleBetweenTwoDirections()" classname="com.birowo.client.core.util.AngleMathTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+{
+  "chunk_flag": {
+    "sounds": [
+      {
+        "name": "r87f4560b4c09f4:chunk_flag",
+        "stream": false
+      }
+    ]
+  },
+  "lucky_flag": {
+    "sounds": [
+      {
+        "name": "r87f4560b4c09f4:lucky_flag",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "birowo:minecraft-ten.ttf",
+      "shift": [0, 0],
+      "size": 8.0,
+      "oversample": 5.0
+    }
+  ]
+}

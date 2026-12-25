@@ -1,0 +1,3 @@
+sections-per-tick: 64
+reveal-radius: 32
+reveal-blocks-per-tick: 4096

@@ -1,0 +1,8 @@
+Butterfly knife model
+
+"butterfly-knife-csgo-girl-anime" by NAKS (https://sketchfab.com/NAKS61424)
+https://sketchfab.com/3d-models/butterfly-knife-csgo-girl-anime-963e8b70aeac40c2a89acb36c5678d36
+Licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Changes: retextured with a purple/black gradient, converted to Krispy's model format, and shown in game with a
+procedural galaxy finish.

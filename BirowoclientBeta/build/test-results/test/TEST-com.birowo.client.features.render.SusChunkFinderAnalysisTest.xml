@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.birowo.client.features.render.SusChunkFinderAnalysisTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T01:32:20.641Z" hostname="codespaces-fd6ed8" time="0.02">
+  <properties/>
+  <testcase name="overlappingGeodeVotesHighlightTheSurroundingChunks()" classname="com.birowo.client.features.render.SusChunkFinderAnalysisTest" time="0.013"/>
+  <testcase name="packedChunkCoordinatesRoundTripAtNegativePositions()" classname="com.birowo.client.features.render.SusChunkFinderAnalysisTest" time="0.001"/>
+  <testcase name="geodeSeedsFromOneGeodeAreMergedBeforeVoting()" classname="com.birowo.client.features.render.SusChunkFinderAnalysisTest" time="0.002"/>
+  <testcase name="aSingleGeodeVotesAcrossItsConfiguredArea()" classname="com.birowo.client.features.render.SusChunkFinderAnalysisTest" time="0.001"/>
+  <testcase name="growthScoringUsesEnabledSourcesAndTheirWeights()" classname="com.birowo.client.features.render.SusChunkFinderAnalysisTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

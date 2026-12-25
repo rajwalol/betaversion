@@ -1,0 +1,19 @@
+Zyron module IDs without a direct or obvious equivalent in Birowo
+Based on registered names/IDs; helpers and framework classes are excluded.
+
+bedrock-hole-esp
+block-notifier
+cord-snapper
+fake-roles
+hover-totem
+key-homesetter
+key-rtp
+name-tags
+prime-chunk-finder
+relog-bypass
+render-cycle
+sky-arts
+spawner-flagger
+staf-tracker
+tool-size
+weather-notifier
